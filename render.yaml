@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ceti-refeitorio
+    runtime: node
+    plan: starter
+    region: ohio
+    buildCommand: unzip -o CETI-Refeitorio-v4.zip -d . && sed -i 's/,db:path.basename(DB_FILE)//' server.js && npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: ceti-refeitorio-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: CETI_DB_PATH
+        value: /var/data/ceti.sqlite
